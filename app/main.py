@@ -1,7 +1,8 @@
 from fastapi import FastAPI
-from schemas import ChatRequest, ChatResponse
+from .schemas import ChatRequest, ChatResponse
 from fastapi.middleware.cors import CORSMiddleware
-from middleware import add_process_time
+from .middleware import add_process_time
+from .routers import chat_langchain
 
 app = FastAPI(
     title="AI Backend",version="1.0.0"
@@ -16,6 +17,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.middleware("http")(add_process_time)
+app.include_router(chat_langchain.router)
 
 @app.get("/health", tags=["meta"])
 def health() -> dict[str, str]:

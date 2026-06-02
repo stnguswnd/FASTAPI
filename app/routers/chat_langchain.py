@@ -9,8 +9,8 @@ from fastapi import APIRouter, Depends
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
 
-from .dependencies import Settings, get_llm, get_settings
-from .schemas import ChatRequest, ChatResponse
+from ..dependencies import Settings, get_llm, get_settings
+from ..schemas import ChatRequest, ChatResponse
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 
