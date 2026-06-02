@@ -4,6 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 from .middleware import add_process_time
 from .routers import chat_crew, chat_langchain
 
+import logging
+from .errors import handle_unexpected 
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s — %(message)s",
+)
+
 app = FastAPI(
     title="AI Backend",version="1.0.0"
 )
@@ -19,6 +27,8 @@ app.add_middleware(
 app.middleware("http")(add_process_time)
 app.include_router(chat_langchain.router)
 app.include_router(chat_crew.router)
+
+app.add_exception_handler(Exception, handle_unexpected)
 
 @app.get("/health", tags=["meta"])
 def health() -> dict[str, str]:
